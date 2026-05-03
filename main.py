@@ -1,7 +1,7 @@
 import smtplib
 import datetime as dt
 import random
-
+import os
 rn = dt.datetime.now()
 day_of_the_week = rn.weekday()
 
@@ -10,12 +10,13 @@ with open("quotes.txt","r")as quotes_file:
 
 current_quote = random.choice(quotes)
 
-my_email = "divishag118@gmail.com"
-password = "xaoe cohx tvfa fhiq"
+my_email = os.environ.get("EMAIL")
+password = os.environ.get("EMAIL_PASSWORD")
+
 connection = smtplib.SMTP("smtp.gmail.com")
 connection.starttls()
 connection.login(user=my_email,password=password)
 
 if day_of_the_week == 0:
-    connection.sendmail(from_addr=my_email,to_addrs="csaiml22071@glbitm.ac.in",msg=f"Subject:Today's Quote\n\n{current_quote} ")
+    connection.sendmail(from_addr=my_email,to_addrs = os.environ.get("TO_EMAIL"),msg=f"Subject:Today's Quote\n\n{current_quote} ")
 connection.close()
